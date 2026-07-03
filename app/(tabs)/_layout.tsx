@@ -3,8 +3,10 @@ import { Book, Home, MessageSquare, Settings, User } from 'lucide-react-native';
 import { Platform, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { THEME } from '../../src/constants';
+import { useTheme } from '../../src/context/ThemeContext';
 
 export default function TabsLayout() {
+  const { isDarkMode } = useTheme();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions(); // Pega a largura da tela
   // 1. Mapeamento exato de onde o usuário está
@@ -49,11 +51,11 @@ export default function TabsLayout() {
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: THEME.primary,
-        tabBarInactiveTintColor: '#9ca3af',
+        tabBarInactiveTintColor: isDarkMode ? '#71717a' : '#9ca3af',
         tabBarStyle: {
-          backgroundColor: '#ffffff',
+          backgroundColor: isDarkMode ? '#18181b' : '#ffffff',
           borderTopWidth: 1,
-          borderTopColor: '#f3f4f6',
+          borderTopColor: isDarkMode ? '#27272a' : '#f3f4f6',
           // Aplicamos as variáveis calculadas acima
           height: tabHeight,
           paddingBottom: tabPadBottom,

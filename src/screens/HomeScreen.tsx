@@ -50,9 +50,9 @@ export default function HomeScreen() {
   // Tela de Carregamento Inicial
   if (verificandoAuth || !usuarioAutenticado) {
     return (
-      <View className="flex-1 justify-center items-center bg-gray-50">
+      <View className="flex-1 justify-center items-center bg-gray-50 dark:bg-zinc-950">
         <ActivityIndicator size="large" color="#991b1b" />
-        <Text className="text-gray-500 mt-4">Conectando...</Text>
+        <Text className="text-gray-500 dark:text-zinc-400 mt-4">Conectando...</Text>
       </View>
     );
   }
@@ -96,25 +96,25 @@ export default function HomeScreen() {
 
   if (!auth.currentUser) {
     return (
-      <View className="flex-1 justify-center items-center bg-gray-50">
+      <View className="flex-1 justify-center items-center bg-gray-50 dark:bg-zinc-950">
         <ActivityIndicator size="large" color="#991b1b" />
-        <Text className="text-gray-500 mt-4">Carregando seus dados...</Text>
+        <Text className="text-gray-500 dark:text-zinc-400 mt-4">Carregando seus dados...</Text>
       </View>
     );
   }
 
   return (
-    <ScrollView className="flex-1 bg-gray-50">
+    <ScrollView className="flex-1 bg-gray-50 dark:bg-zinc-950">
       {/* Cabeçalho do Perfil */}
-      <View className="p-6 bg-white rounded-b-3xl shadow-sm pt-16 z-10">
+      <View className="p-6 bg-white dark:bg-zinc-900 rounded-b-3xl shadow-sm pt-16 z-10">
         <View className="flex-row items-center justify-between">
           <View className="flex-row items-center gap-3">
             <View className="w-14 h-14 rounded-full overflow-hidden border-2 border-red-800 p-0.5">
               <Image source={{ uri: userData?.avatar || avatarPadrao }} className="w-full h-full rounded-full" />
             </View>
             <View>
-              <Text className="font-bold text-lg text-gray-800 capitalize">{userName}</Text>
-              <Text className="text-xs font-medium text-gray-500">Nível {userData?.nivel || 1}</Text>
+              <Text className="font-bold text-lg text-gray-800 dark:text-zinc-100 capitalize">{userName}</Text>
+              <Text className="text-xs font-medium text-gray-500 dark:text-zinc-400">Nível {userData?.nivel || 1}</Text>
             </View>
           </View>
           <View className="bg-red-800 px-4 py-1.5 rounded-full flex-row items-center shadow-md">
@@ -123,22 +123,22 @@ export default function HomeScreen() {
         </View>
 
         <View className="flex-row gap-4 mt-6">
-          <View className="flex-1 p-3 rounded-2xl flex-row items-center gap-3 border bg-red-50 border-red-100">
-            <View className="p-2 rounded-lg shadow-sm bg-white">
+          <View className="flex-1 p-3 rounded-2xl flex-row items-center gap-3 border bg-red-50 dark:bg-red-950/20 border-red-100 dark:border-red-900/30">
+            <View className="p-2 rounded-lg shadow-sm bg-white dark:bg-zinc-800">
               <Trophy size={18} color="#991b1b" />
             </View>
             <View>
-              <Text className="text-[10px] font-bold uppercase tracking-wider text-red-800">Conquistas</Text>
-              <Text className="text-sm font-bold text-gray-800">{regioesConcluidasCount} Fases</Text>
+              <Text className="text-[10px] font-bold uppercase tracking-wider text-red-800 dark:text-red-400">Conquistas</Text>
+              <Text className="text-sm font-bold text-gray-800 dark:text-zinc-200">{regioesConcluidasCount} Fases</Text>
             </View>
           </View>
-          <View className="flex-1 p-3 rounded-2xl flex-row items-center gap-3 border bg-red-50 border-red-100">
-            <View className="p-2 rounded-lg shadow-sm bg-white">
+          <View className="flex-1 p-3 rounded-2xl flex-row items-center gap-3 border bg-red-50 dark:bg-red-950/20 border-red-100 dark:border-red-900/30">
+            <View className="p-2 rounded-lg shadow-sm bg-white dark:bg-zinc-800">
               <Activity size={18} color="#991b1b" />
             </View>
             <View>
-              <Text className="text-[10px] font-bold uppercase tracking-wider text-red-800">Regiões</Text>
-              <Text className="text-sm font-bold text-gray-800">{iniciadosCount} Iniciadas</Text>
+              <Text className="text-[10px] font-bold uppercase tracking-wider text-red-800 dark:text-red-400">Regiões</Text>
+              <Text className="text-sm font-bold text-gray-800 dark:text-zinc-200">{iniciadosCount} Iniciadas</Text>
             </View>
           </View>
         </View>
@@ -147,16 +147,16 @@ export default function HomeScreen() {
       {/* Container Principal abaixo do Cabeçalho */}
       <View className="p-6">
         {/* Cartão de Progresso Geral */}
-        <View className="bg-white rounded-3xl p-5 shadow-sm border border-gray-100 mb-8">
+        <View className="bg-white dark:bg-zinc-900 rounded-3xl p-5 shadow-sm border border-gray-100 dark:border-zinc-800 mb-8">
           <View className="flex-row justify-between items-end mb-3">
             <View>
-              <Text className="text-gray-500 font-medium text-sm">Progresso Geral</Text>
-              <Text className="text-xs text-gray-400 mt-0.5">{regioesConcluidasCount} de {trilhaRegioes?.length || 0} Fases Completas</Text>
+              <Text className="text-gray-500 dark:text-zinc-400 font-medium text-sm">Progresso Geral</Text>
+              <Text className="text-xs text-gray-400 dark:text-zinc-500 mt-0.5">{regioesConcluidasCount} de {trilhaRegioes?.length || 0} Fases Completas</Text>
             </View>
-            <Text className="text-xl font-black text-gray-800">{progressoPercentual}%</Text>
+            <Text className="text-xl font-black text-gray-800 dark:text-zinc-100">{progressoPercentual}%</Text>
           </View>
           
-          <View className="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden">
+          <View className="w-full h-2.5 bg-gray-100 dark:bg-zinc-800 rounded-full overflow-hidden">
             <View 
               className="h-full bg-red-800 rounded-full" 
               style={{ width: `${progressoPercentual}%` }} 
@@ -166,20 +166,20 @@ export default function HomeScreen() {
 
         {/* Opções de Menu */}
         <View className="mb-6">
-          <Text className="font-bold px-1 text-gray-800 mb-3">O que deseja fazer?</Text>
+          <Text className="font-bold px-1 text-gray-800 dark:text-zinc-200 mb-3">O que deseja fazer?</Text>
           
           {/* Cartão: JORNADA */}
           <TouchableOpacity 
             activeOpacity={0.7}
             onPress={() => router.push('/(tabs)/jornada')}
-            className="w-full p-4 rounded-3xl flex-row items-center gap-4 shadow-sm border bg-white border-gray-100 mb-3"
+            className="w-full p-4 rounded-3xl flex-row items-center gap-4 shadow-sm border bg-white dark:bg-zinc-900 border-gray-100 dark:border-zinc-800 mb-3"
           >
-            <View className="w-16 h-16 rounded-2xl flex items-center justify-center bg-red-50">
+            <View className="w-16 h-16 rounded-2xl flex items-center justify-center bg-red-50 dark:bg-red-950/30">
                <MapIcon size={32} color="#991b1b" />
             </View>
             <View className="flex-1">
-              <Text className="font-bold text-lg text-gray-800">Jornada</Text>
-              <Text className="text-sm text-gray-500">Trilha gamificada</Text>
+              <Text className="font-bold text-lg text-gray-800 dark:text-zinc-100">Jornada</Text>
+              <Text className="text-sm text-gray-500 dark:text-zinc-400">Trilha gamificada</Text>
             </View>
             <ChevronRight color="#d1d5db" />
           </TouchableOpacity>
@@ -188,14 +188,14 @@ export default function HomeScreen() {
           <TouchableOpacity 
             activeOpacity={0.7}
             onPress={() => router.push('/questoes' as any)}
-            className="w-full p-4 rounded-3xl flex-row items-center gap-4 shadow-sm border bg-white border-gray-100 mb-3"
+            className="w-full p-4 rounded-3xl flex-row items-center gap-4 shadow-sm border bg-white dark:bg-zinc-900 border-gray-100 dark:border-zinc-800 mb-3"
           >
-            <View className="w-16 h-16 rounded-2xl flex items-center justify-center bg-red-50">
+            <View className="w-16 h-16 rounded-2xl flex items-center justify-center bg-red-50 dark:bg-red-950/30">
                <ClipboardCheck size={32} color="#991b1b" />
             </View>
             <View className="flex-1">
-              <Text className="font-bold text-lg text-gray-800">Questões</Text>
-              <Text className="text-sm text-gray-500">Pratique com simulados</Text>
+              <Text className="font-bold text-lg text-gray-800 dark:text-zinc-100">Questões</Text>
+              <Text className="text-sm text-gray-500 dark:text-zinc-400">Pratique com simulados</Text>
             </View>
             <ChevronRight color="#d1d5db" />
           </TouchableOpacity>
@@ -204,14 +204,14 @@ export default function HomeScreen() {
           <TouchableOpacity 
             activeOpacity={0.7}
             onPress={() => router.push('/estudo' as any)}
-            className="w-full p-4 rounded-3xl flex-row items-center gap-4 shadow-sm border bg-white border-gray-100 mb-3"
+            className="w-full p-4 rounded-3xl flex-row items-center gap-4 shadow-sm border bg-white dark:bg-zinc-900 border-gray-100 dark:border-zinc-800 mb-3"
           >
-            <View className="w-16 h-16 rounded-2xl flex items-center justify-center bg-red-50">
+            <View className="w-16 h-16 rounded-2xl flex items-center justify-center bg-red-50 dark:bg-red-950/30">
                <BookOpen size={32} color="#991b1b" />
             </View>
             <View className="flex-1">
-              <Text className="font-bold text-lg text-gray-800">Estudo</Text>
-              <Text className="text-sm text-gray-500">Materiais online</Text>
+              <Text className="font-bold text-lg text-gray-800 dark:text-zinc-100">Estudo</Text>
+              <Text className="text-sm text-gray-500 dark:text-zinc-400">Materiais online</Text>
             </View>
             <ChevronRight color="#d1d5db" />
           </TouchableOpacity>

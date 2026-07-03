@@ -1,0 +1,28 @@
+schema: spec-driven
+
+# Project context
+# This is shown to AI when creating artifacts.
+# Add your tech stack, conventions, style guides, domain knowledge, etc.
+context: |
+  # AnatoApp - Diretrizes de Desenvolvimento
+  
+  ## 1. Identidade e Escopo do Projeto
+  O AnatoApp é um aplicativo educacional mobile focado no ensino de anatomia humana de forma gamificada. O sistema conta com trilhas de aprendizado, quizzes, sistema de ranking/experiência (XP) e fórum comunitário. O agente deve respeitar o contexto educacional e gamificado em todas as novas features.
+
+  ## 2. Stack Tecnológico Inegociável
+  - Framework Mobile: React Native no ecossistema Expo.
+  - Linguagem: TypeScript (Strict Mode). A tipagem rigorosa é obrigatória.
+  - Roteamento: Utilizamos EXCLUSIVAMENTE o expo-router (File-based routing). Nunca utilize react-navigation.
+  - Estilização: Utilizamos classes utilitárias via NativeWind. O uso de StyleSheet.create é proibido, exceto em configurações estritas.
+  - Ícones: Apenas a biblioteca lucide-react-native.
+  - Backend/BaaS: Firebase (Firestore e Authentication).
+
+  ## 3. Padrões de Código e Arquitetura
+  - Diretórios: `app/` é APENAS para roteamento (expo-router). Telas completas e lógica de UI devem ficar em `src/screens/`.
+  - Firebase: Instâncias (auth, db) devem ser importadas de `../config/firebase`. Utilize as funções modulares v9+ (doc, getDoc, updateDoc, collection).
+  - Tipagens: Respeite as tipagens de domínio, como `SubCategory` ('superiores', 'inferiores', 'tronco') e `Especialidade` ('osteologia', 'artrologia', 'miologia').
+  - UI e Navegação: Navegação programática via `useRouter()` do expo-router. Use `<ActivityIndicator />` nativo e Early Returns para loadings.
+
+  ## 4. Fluxo de Trabalho Spec-Driven
+  - Sempre verifique a existência de componentes em `src/screens/` ou `app/` antes de criar novos.
+  - Garanta que a modelagem de dados no Firestore seja planejada e documentada antes de escrever código de interface.

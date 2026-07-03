@@ -1,12 +1,15 @@
 import { SplashScreen, Stack } from 'expo-router';
 import { useEffect } from 'react';
+import { StatusBar } from 'expo-status-bar';
+import { ThemeProvider, useTheme } from '../src/context/ThemeContext';
 import '../global.css';
 
 // 1. Dizemos ao sistema (Android/iOS) para NÃO esconder a imagem da splash screen ainda
 SplashScreen.preventAutoHideAsync();
 
-export default function RootLayout() {
-  
+function AppContent() {
+  const { isDarkMode } = useTheme();
+
   useEffect(() => {
     // 2. Quando esta função correr, significa que o App já está 100% pronto na memória.
     // Agora sim, podemos esconder a splash screen suavemente.
@@ -22,7 +25,17 @@ export default function RootLayout() {
   }, []);
 
   return (
-    // Deixando o Stack vazio, ele mapeia TODOS os arquivos da pasta app/ automaticamente!
-    <Stack screenOptions={{ headerShown: false }} />
+    <>
+      <StatusBar style={isDarkMode ? 'light' : 'dark'} />
+      <Stack screenOptions={{ headerShown: false }} />
+    </>
+  );
+}
+
+export default function RootLayout() {
+  return (
+    <ThemeProvider>
+      <AppContent />
+    </ThemeProvider>
   );
 }

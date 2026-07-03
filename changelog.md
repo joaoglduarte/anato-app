@@ -6,6 +6,22 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ---
 
+## [2.3.0] - 2026-07-03
+### Added
+- **Modo Escuro Integrado:** Suporte completo ao modo escuro programático e manual em toda a aplicação usando NativeWind e Context API.
+- **Persistência de Tema:** Gravação e leitura da preferência do usuário no armazenamento local (`AsyncStorage`).
+- **Estilização de Telas:** Adaptação visual escura das telas de Ajustes (`ConfigScreen`), Home, Perfil, Fórum, Treino Livre (`QuestoesScreen`), Jornada (`JornadaScreen`), Módulos de Região (`regiao/[id]`), Detalhes e Exercício de Sistemas (`system/[id]`) e Videoaulas (`EstudoScreen`).
+- **Simulador Adaptativo:** Feedback de respostas corretas/incorretas, combo de acertos e tela de vitória com cores calibradas para tema escuro no `QuizScreen`.
+
+### Changed
+- **Configuração do Tailwind:** Habilitação do atributo `darkMode: "class"` para alternâncias programáticas sob demanda.
+- **Barra de Navegação Dinâmica:** Barra de abas inferior e ícones inativos passam a adotar cores dinâmicas responsivas ao tema ativo.
+
+### Fixed
+- **Switch de Ajustes:** Resolução de conflitos de gestos e toques no switch de tema em `ConfigScreen` através do uso de `View` estrutural (layout-only) na linha.
+
+---
+
 ## [2.2.3] - 2026-05-25
 ### Added
 - **Carrossel de Avatares:** Sistema dinâmico com 10 opções de avatares no Perfil, com salvamento em tempo real no banco de dados.

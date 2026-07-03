@@ -9,8 +9,11 @@ import { ActivityIndicator, Alert, Image, Modal, ScrollView, Text, TextInput, To
 import { auth, db } from '../config/firebase';
 import { avataresDisponiveis, avatarPadrao, trilhaRegioes } from '../config/SistemasConfig';
 
+import { useTheme } from '../context/ThemeContext';
+
 export default function PerfilScreen() {
   const router = useRouter();
+  const { isDarkMode } = useTheme();
 
   // Estados de Autenticação
   const [usuarioAutenticado, setUsuarioAutenticado] = useState<any>(null);
@@ -130,15 +133,15 @@ export default function PerfilScreen() {
   // Tela de Carregamento Inicial (Protege a renderização)
   if (verificandoAuth || !usuarioAutenticado) {
     return (
-      <View className="flex-1 justify-center items-center bg-gray-50">
+      <View className="flex-1 justify-center items-center bg-gray-50 dark:bg-zinc-950">
         <ActivityIndicator size="large" color="#991b1b" />
-        <Text className="text-gray-500 mt-4">Conectando ao servidor...</Text>
+        <Text className="text-gray-500 dark:text-zinc-400 mt-4">Conectando ao servidor...</Text>
       </View>
     );
   }
 
   return (
-    <ScrollView className="flex-1 bg-white">
+    <ScrollView className="flex-1 bg-white dark:bg-zinc-950">
       {/* Upper header section */}
       <View className="relative h-64 items-center pt-16">
         <View className="absolute top-0 w-full h-40 bg-red-800 rounded-b-[40px]" />
@@ -153,10 +156,10 @@ export default function PerfilScreen() {
 
         {/* Avatar */}
         <View className="relative z-10 mt-2">
-          <View className="w-28 h-28 rounded-full border-4 border-white overflow-hidden bg-white shadow-lg">
+          <View className="w-28 h-28 rounded-full border-4 border-white dark:border-zinc-800 overflow-hidden bg-white dark:bg-zinc-900 shadow-lg">
             <Image source={{ uri: userData?.avatar || avatarPadrao }} className="w-full h-full" />
           </View>
-          <View className="absolute bottom-0 right-0 w-8 h-8 bg-yellow-400 rounded-full border-2 border-white items-center justify-center">
+          <View className="absolute bottom-0 right-0 w-8 h-8 bg-yellow-400 rounded-full border-2 border-white dark:border-zinc-900 items-center justify-center">
             <Star size={14} color="white" fill="white" />
           </View>
         </View>
@@ -168,18 +171,18 @@ export default function PerfilScreen() {
              <ActivityIndicator color="#991b1b" className="mb-2" />
           ) : (
             <>
-              <Text className="text-2xl font-bold text-gray-800 capitalize">{userName}</Text>
+              <Text className="text-2xl font-bold text-gray-800 dark:text-zinc-100 capitalize">{userName}</Text>
               
               {userData?.curso ? (
-                <Text className="text-sm font-medium text-red-800 mt-1 mb-3">
+                <Text className="text-sm font-medium text-red-800 dark:text-red-400 mt-1 mb-3">
                   {userData.curso} {userData.periodo ? `• ${userData.periodo}` : ''}
                 </Text>
               ) : (
-                <Text className="text-sm font-medium text-gray-400 mt-1 mb-3">Nenhum curso informado</Text>
+                <Text className="text-sm font-medium text-gray-400 dark:text-zinc-500 mt-1 mb-3">Nenhum curso informado</Text>
               )}
 
-              <View className="px-3 py-1 bg-gray-100 rounded-full">
-                <Text className="text-xs font-bold text-gray-500">
+              <View className="px-3 py-1 bg-gray-100 dark:bg-zinc-800 rounded-full">
+                <Text className="text-xs font-bold text-gray-500 dark:text-zinc-400">
                   Nível {userData?.nivel || 1} • {userData?.xp || 0} XP
                 </Text>
               </View>
@@ -189,31 +192,31 @@ export default function PerfilScreen() {
 
         {/* Stats */}
         <View className="flex-row justify-between gap-4 mb-8">
-          <View className="flex-1 bg-white border border-gray-100 p-4 rounded-3xl items-center shadow-sm">
+          <View className="flex-1 bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800 p-4 rounded-3xl items-center shadow-sm">
             <Trophy size={24} color="#991b1b" className="mb-2" />
-            <Text className="text-xl font-black text-gray-800">{concluidos.length}</Text>
-            <Text className="text-[10px] text-gray-400 font-bold uppercase mt-1">Fases Completas</Text>
+            <Text className="text-xl font-black text-gray-800 dark:text-zinc-100">{concluidos.length}</Text>
+            <Text className="text-[10px] text-gray-400 dark:text-zinc-550 font-bold uppercase mt-1">Fases Completas</Text>
           </View>
-          <View className="flex-1 bg-white border border-gray-100 p-4 rounded-3xl items-center shadow-sm">
+          <View className="flex-1 bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800 p-4 rounded-3xl items-center shadow-sm">
             <Activity size={24} color="#991b1b" className="mb-2" />
-            <Text className="text-xl font-black text-gray-800">{iniciadosCount}</Text>
-            <Text className="text-[10px] text-gray-400 font-bold uppercase mt-1">Regiões Iniciadas</Text>
+            <Text className="text-xl font-black text-gray-800 dark:text-zinc-100">{iniciadosCount}</Text>
+            <Text className="text-[10px] text-gray-400 dark:text-zinc-550 font-bold uppercase mt-1">Regiões Iniciadas</Text>
           </View>
         </View>
 
         {/* Achievements */}
         <View className="mb-6">
-          <Text className="font-bold text-lg mb-4 px-1 text-gray-800">Conquistas</Text>
+          <Text className="font-bold text-lg mb-4 px-1 text-gray-800 dark:text-zinc-200">Conquistas</Text>
           <View className="flex-row flex-wrap justify-between">
             {achievements.map((ach, idx) => (
               <View key={idx} className="w-[48%] mb-4 flex-col items-center text-center">
-                <View className={`w-16 h-16 rounded-full items-center justify-center mb-3 shadow-sm border-2 border-white ${
-                  ach.done ? 'bg-red-50' : 'bg-gray-50'
+                <View className={`w-16 h-16 rounded-full items-center justify-center mb-3 shadow-sm border-2 border-white dark:border-zinc-800 ${
+                  ach.done ? 'bg-red-50 dark:bg-red-950/30' : 'bg-gray-50 dark:bg-zinc-850'
                 }`}>
                   {ach.icon}
                 </View>
-                <Text className={`text-sm font-bold text-center ${ach.done ? 'text-gray-800' : 'text-gray-400'}`}>{ach.title}</Text>
-                <Text className={`text-[10px] font-medium mt-1 text-center ${ach.done ? 'text-red-800' : 'text-gray-400'}`}>{ach.desc}</Text>
+                <Text className={`text-sm font-bold text-center ${ach.done ? 'text-gray-800 dark:text-zinc-200' : 'text-gray-400 dark:text-zinc-500'}`}>{ach.title}</Text>
+                <Text className={`text-[10px] font-medium mt-1 text-center ${ach.done ? 'text-red-800 dark:text-red-400' : 'text-gray-400 dark:text-zinc-550'}`}>{ach.desc}</Text>
               </View>
             ))}
           </View>
@@ -223,11 +226,11 @@ export default function PerfilScreen() {
       {/* MODAL DE EDIÇÃO DE PERFIL */}
       <Modal animationType="slide" transparent={true} visible={modalVisible} onRequestClose={() => setModalVisible(false)}>
         <View className="flex-1 justify-end bg-black/50">
-          <View className="bg-white rounded-t-3xl p-6">
+          <View className="bg-white dark:bg-zinc-900 rounded-t-3xl p-6">
             <View className="flex-row justify-between items-center mb-6">
-              <Text className="text-xl font-bold text-gray-800">Editar Perfil</Text>
-              <TouchableOpacity onPress={() => setModalVisible(false)} className="p-2 bg-gray-100 rounded-full">
-                <X size={20} color="#374151" />
+              <Text className="text-xl font-bold text-gray-800 dark:text-zinc-100">Editar Perfil</Text>
+              <TouchableOpacity onPress={() => setModalVisible(false)} className="p-2 bg-gray-100 dark:bg-zinc-800 rounded-full">
+                <X size={20} color={isDarkMode ? '#e4e4e7' : '#374151'} />
               </TouchableOpacity>
             </View>
 
@@ -235,7 +238,7 @@ export default function PerfilScreen() {
               
               {/* CARROSSEL DE AVATARES (CORRIGIDO: Agora aparece apenas uma vez) */}
               <View>
-                <Text className="text-xs font-bold text-gray-500 mb-2 uppercase">Escolha seu Avatar</Text>
+                <Text className="text-xs font-bold text-gray-500 dark:text-zinc-400 mb-2 uppercase">Escolha seu Avatar</Text>
                 <ScrollView 
                   horizontal 
                   showsHorizontalScrollIndicator={false} 
@@ -260,27 +263,27 @@ export default function PerfilScreen() {
 
               {/* CAMPOS DE TEXTO */}
               <View>
-                <Text className="text-xs font-bold text-gray-500 mb-1 uppercase">Nome de Exibição</Text>
-                <TextInput value={formNome} onChangeText={setFormNome} placeholder="O seu nome" className="bg-gray-50 border border-gray-200 rounded-xl p-3 text-gray-800" />
+                <Text className="text-xs font-bold text-gray-500 dark:text-zinc-400 mb-1 uppercase">Nome de Exibição</Text>
+                <TextInput value={formNome} onChangeText={setFormNome} placeholder="O seu nome" placeholderTextColor={isDarkMode ? '#71717a' : '#9ca3af'} className="bg-gray-50 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 rounded-xl p-3 text-gray-800 dark:text-zinc-100" />
               </View>
               <View>
-                <Text className="text-xs font-bold text-gray-500 mb-1 uppercase">Curso</Text>
-                <TextInput value={formCurso} onChangeText={setFormCurso} placeholder="Ex: Enfermagem, Medicina..." className="bg-gray-50 border border-gray-200 rounded-xl p-3 text-gray-800" />
+                <Text className="text-xs font-bold text-gray-500 dark:text-zinc-400 mb-1 uppercase">Curso</Text>
+                <TextInput value={formCurso} onChangeText={setFormCurso} placeholder="Ex: Enfermagem, Medicina..." placeholderTextColor={isDarkMode ? '#71717a' : '#9ca3af'} className="bg-gray-50 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 rounded-xl p-3 text-gray-800 dark:text-zinc-100" />
               </View>
               
               {/* LIMITADOR DE PERÍODO COM BOTÕES */}
               <View>
-                <Text className="text-xs font-bold text-gray-500 mb-2 uppercase">Período / Semestre</Text>
+                <Text className="text-xs font-bold text-gray-500 dark:text-zinc-400 mb-2 uppercase">Período / Semestre</Text>
                 <View className="flex-row flex-wrap gap-2">
                   {opcoesPeriodo.map((p) => (
                     <TouchableOpacity
                       key={p}
                       onPress={() => setFormPeriodo(p)}
                       className={`px-4 py-2 rounded-xl border-2 ${
-                        formPeriodo === p ? 'bg-red-800 border-red-800' : 'bg-white border-gray-200'
+                        formPeriodo === p ? 'bg-red-800 border-red-800' : 'bg-white dark:bg-zinc-800 border-gray-200 dark:border-zinc-750'
                       }`}
                     >
-                      <Text className={`font-bold ${formPeriodo === p ? 'text-white' : 'text-gray-600'}`}>
+                      <Text className={`font-bold ${formPeriodo === p ? 'text-white' : 'text-gray-600 dark:text-zinc-300'}`}>
                         {p}
                       </Text>
                     </TouchableOpacity>

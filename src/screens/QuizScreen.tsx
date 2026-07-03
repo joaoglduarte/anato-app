@@ -3,6 +3,7 @@ import { collection, doc, getDoc, getDocs, updateDoc } from 'firebase/firestore'
 import { ArrowLeft, CheckCircle, Trophy, XCircle } from 'lucide-react-native';
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { useTheme } from '../context/ThemeContext';
 
 // Importações dos caminhos corretos apontando para a pasta src
 import { auth, db } from '../../src/config/firebase';
@@ -49,6 +50,7 @@ function embaralharAlternativasDaQuestao(questao: Questao): Questao {
 
 export default function QuizScreen({ sistemaId }: { sistemaId?: string }) {
   const router = useRouter();
+  const { isDarkMode } = useTheme();
   //const { sistemaId } = useLocalSearchParams<{ sistemaId?: string }>();
   
   // Estados do Jogo
@@ -205,18 +207,18 @@ export default function QuizScreen({ sistemaId }: { sistemaId?: string }) {
   // early returns (loading / vazio)
   if (loading) {
     return (
-      <View className="flex-1 justify-center items-center bg-gray-50">
+      <View className="flex-1 justify-center items-center bg-gray-50 dark:bg-zinc-950">
         <ActivityIndicator size="large" color="#991b1b" />
-        <Text className="mt-4 text-gray-500 font-medium">Preparando questões...</Text>
+        <Text className="mt-4 text-gray-500 dark:text-zinc-400 font-medium">Preparando questões...</Text>
       </View>
     );
   }
 
   if (questoes.length === 0) {
     return (
-      <View className="flex-1 justify-center items-center bg-gray-50 px-6 text-center">
-        <Text className="text-xl font-bold text-gray-800 mb-2">Ops!</Text>
-        <Text className="text-gray-500 text-center">Nenhuma questão encontrada para este módulo.</Text>
+      <View className="flex-1 justify-center items-center bg-gray-50 dark:bg-zinc-950 px-6 text-center">
+        <Text className="text-xl font-bold text-gray-800 dark:text-zinc-100 mb-2">Ops!</Text>
+        <Text className="text-gray-500 dark:text-zinc-400 text-center">Nenhuma questão encontrada para este módulo.</Text>
         <TouchableOpacity onPress={() => router.back()} className="mt-6 bg-red-800 px-6 py-3 rounded-xl">
           <Text className="text-white font-bold">Voltar</Text>
         </TouchableOpacity>
@@ -227,40 +229,40 @@ export default function QuizScreen({ sistemaId }: { sistemaId?: string }) {
   // --- TELA DE VITÓRIA (ATUALIZADA COM O AVISO DINÂMICO) ---
   if (quizFinalizado) {
     return (
-      <View className="flex-1 bg-gray-50 justify-center items-center px-6">
-        <View className="w-24 h-24 bg-red-100 rounded-full items-center justify-center mb-6">
+      <View className="flex-1 bg-gray-50 dark:bg-zinc-950 justify-center items-center px-6">
+        <View className="w-24 h-24 bg-red-100 dark:bg-red-950/20 rounded-full items-center justify-center mb-6">
           <Trophy size={48} color="#991b1b" />
         </View>
-        <Text className="text-3xl font-black text-gray-800 mb-2">Módulo Concluído!</Text>
-        <Text className="text-gray-500 text-center mb-8">
+        <Text className="text-3xl font-black text-gray-800 dark:text-zinc-100 mb-2">Módulo Concluído!</Text>
+        <Text className="text-gray-500 dark:text-zinc-400 text-center mb-8">
           Você revisou {questoes.length} questões.
         </Text>
 
         <View className="flex-row gap-4 mb-8 w-full">
-          <View className="bg-white p-4 rounded-3xl items-center border border-gray-100 shadow-sm flex-1">
+          <View className="bg-white dark:bg-zinc-900 p-4 rounded-3xl items-center border border-gray-100 dark:border-zinc-800 shadow-sm flex-1">
             <Text className="text-4xl font-black text-green-500">{acertos}</Text>
-            <Text className="text-[10px] text-gray-400 font-bold uppercase mt-1">Acertos</Text>
+            <Text className="text-[10px] text-gray-400 dark:text-zinc-550 font-bold uppercase mt-1">Acertos</Text>
           </View>
-          <View className="bg-white p-4 rounded-3xl items-center border border-gray-100 shadow-sm flex-1">
+          <View className="bg-white dark:bg-zinc-900 p-4 rounded-3xl items-center border border-gray-100 dark:border-zinc-800 shadow-sm flex-1">
             <Text className="text-4xl font-black text-yellow-500">+{xpGanho}</Text>
-            <Text className="text-[10px] text-gray-400 font-bold uppercase mt-1">XP Ganho</Text>
+            <Text className="text-[10px] text-gray-400 dark:text-zinc-550 font-bold uppercase mt-1">XP Ganho</Text>
           </View>
         </View>
 
         {/* --- EXIBIÇÃO DO AVISO DINÂMICO (NOVO) --- */}
         {sistemaId && faltamParaMeta > 0 && (
-          <View className="bg-amber-50 border border-amber-200 p-5 rounded-2xl mb-8 w-full">
-            <Text className="text-amber-800 font-bold text-center">🔥 Mais esforço necessário! 🔥</Text>
-            <Text className="text-amber-700 text-center mt-1 text-sm">
+          <View className="bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/30 p-5 rounded-2xl mb-8 w-full">
+            <Text className="text-amber-800 dark:text-amber-450 font-bold text-center">🔥 Mais esforço necessário! 🔥</Text>
+            <Text className="text-amber-700 dark:text-amber-350 text-center mt-1 text-sm">
                 Você já tem um total de {metaTotalDoModulo - faltamParaMeta} acertos acumulados de {metaTotalDoModulo}. Faltam apenas {faltamParaMeta} para platinar este módulo!
             </Text>
           </View>
         )}
 
         {sistemaId && faltamParaMeta <= 0 && (
-            <View className="bg-green-50 border border-green-200 p-5 rounded-2xl mb-8 w-full flex-row items-center justify-center gap-3">
+            <View className="bg-green-50 dark:bg-green-950/20 border border-green-200 dark:border-green-900/30 p-5 rounded-2xl mb-8 w-full flex-row items-center justify-center gap-3">
               <CheckCircle size={24} color="#15803d" />
-              <Text className="text-green-800 font-bold text-center">Módulo Concluído! Você atingiu a meta total!🏆</Text>
+              <Text className="text-green-800 dark:text-green-300 font-bold text-center">Módulo Concluído! Você atingiu a meta total!🏆</Text>
             </View>
         )}
 
@@ -279,40 +281,40 @@ export default function QuizScreen({ sistemaId }: { sistemaId?: string }) {
   const acertou = opcaoSelecionada === questao.resposta_correta;
 
   return (
-    <View className="flex-1 bg-gray-50">
+    <View className="flex-1 bg-gray-50 dark:bg-zinc-950">
       {/* Cabeçalho de Progresso */}
-      <View className="bg-white pt-16 pb-4 px-6 border-b border-gray-100 flex-row items-center justify-between shadow-sm z-10">
+      <View className="bg-white dark:bg-zinc-900 pt-16 pb-4 px-6 border-b border-gray-100 dark:border-zinc-800 flex-row items-center justify-between shadow-sm z-10">
         <TouchableOpacity onPress={() => router.back()} className="p-2 -ml-2">
-          <ArrowLeft size={24} color="#374151" />
+          <ArrowLeft size={24} color={isDarkMode ? '#e4e4e7' : '#374151'} />
         </TouchableOpacity>
-        <View className="flex-1 mx-4 h-2 bg-gray-100 rounded-full overflow-hidden">
+        <View className="flex-1 mx-4 h-2 bg-gray-100 dark:bg-zinc-800 rounded-full overflow-hidden">
           <View 
             className="h-full bg-red-800 rounded-full" 
             style={{ width: `${((perguntaAtual + 1) / questoes.length) * 100}%` }} 
           />
         </View>
-        <Text className="font-bold text-gray-400 text-sm">{perguntaAtual + 1}/{questoes.length}</Text>
+        <Text className="font-bold text-gray-400 dark:text-zinc-500 text-sm">{perguntaAtual + 1}/{questoes.length}</Text>
       </View>
 
       <ScrollView contentContainerStyle={{ padding: 24, paddingBottom: 40 }} showsVerticalScrollIndicator={false}>
         {/* Pergunta */}
-      <View className="mb-8">
-        <View className="flex-row justify-between items-center mb-3">
-          <View className="bg-red-50 px-3 py-1 rounded-md">
-            <Text className="text-red-800 font-bold text-xs uppercase">{questao.sistema}</Text>
-          </View>
-          
-          {/* --- AVISO VISUAL DO COMBO --- */}
-          {sequenciaAcertos > 1 && (
-            <View className="bg-orange-100 px-3 py-1 rounded-md flex-row items-center border border-orange-300">
-              <Text className="text-orange-800 font-black text-xs uppercase">🔥 Combo {sequenciaAcertos}x</Text>
+        <View className="mb-8">
+          <View className="flex-row justify-between items-center mb-3">
+            <View className="bg-red-50 dark:bg-red-950/30 px-3 py-1 rounded-md">
+              <Text className="text-red-800 dark:text-red-400 font-bold text-xs uppercase">{questao.sistema}</Text>
             </View>
-          )}
+            
+            {/* --- AVISO VISUAL DO COMBO --- */}
+            {sequenciaAcertos > 1 && (
+              <View className="bg-orange-100 dark:bg-orange-950/20 px-3 py-1 rounded-md flex-row items-center border border-orange-300 dark:border-orange-900/30">
+                <Text className="text-orange-800 dark:text-orange-400 font-black text-xs uppercase">🔥 Combo {sequenciaAcertos}x</Text>
+              </View>
+            )}
+          </View>
+          <Text className="text-xl font-bold text-gray-800 dark:text-zinc-100 leading-snug">
+            {questao.pergunta}
+          </Text>
         </View>
-        <Text className="text-xl font-bold text-gray-800 leading-snug">
-          {questao.pergunta}
-        </Text>
-      </View>
 
         {/* Alternativas */}
         <View className="space-y-3 mb-8">
@@ -320,24 +322,24 @@ export default function QuizScreen({ sistemaId }: { sistemaId?: string }) {
             const isSelecionada = opcaoSelecionada === index;
             const isCorreta = questao.resposta_correta === index;
             
-            let borderClass = "border-gray-200";
-            let bgClass = "bg-white";
-            let textClass = "text-gray-700";
+            let borderClass = isDarkMode ? "border-zinc-800" : "border-gray-200";
+            let bgClass = isDarkMode ? "bg-zinc-900" : "bg-white";
+            let textClass = isDarkMode ? "text-zinc-300" : "text-gray-700";
 
             if (mostrandoFeedback) {
               if (isCorreta) {
-                borderClass = "border-green-500";
-                bgClass = "bg-green-50";
-                textClass = "text-green-800 font-bold";
+                borderClass = isDarkMode ? "border-green-800" : "border-green-500";
+                bgClass = isDarkMode ? "bg-green-950/20" : "bg-green-50";
+                textClass = isDarkMode ? "text-green-200 font-bold" : "text-green-800 font-bold";
               } else if (isSelecionada && !isCorreta) {
-                borderClass = "border-red-500";
-                bgClass = "bg-red-50";
-                textClass = "text-red-800";
+                borderClass = isDarkMode ? "border-red-800" : "border-red-500";
+                bgClass = isDarkMode ? "bg-red-950/20" : "bg-red-50";
+                textClass = isDarkMode ? "text-red-200" : "text-red-800";
               }
             } else if (isSelecionada) {
-              borderClass = "border-gray-800";
-              bgClass = "bg-gray-50";
-              textClass = "text-gray-900 font-bold";
+              borderClass = isDarkMode ? "border-zinc-400" : "border-gray-800";
+              bgClass = isDarkMode ? "bg-zinc-800" : "bg-gray-50";
+              textClass = isDarkMode ? "text-white font-bold" : "text-gray-900 font-bold";
             }
 
             return (
@@ -357,24 +359,24 @@ export default function QuizScreen({ sistemaId }: { sistemaId?: string }) {
 
         {/* Caixa de Explicação */}
         {mostrandoFeedback && (
-          <View className={`p-5 rounded-2xl mb-8 ${acertou ? 'bg-green-100' : 'bg-red-100'}`}>
+          <View className={`p-5 rounded-2xl mb-8 ${acertou ? 'bg-green-100 dark:bg-green-950/20' : 'bg-red-100 dark:bg-red-950/20'}`}>
             <Text className={`font-bold text-lg mb-2 ${acertou ? 'text-green-800' : 'text-red-800'}`}>
               {acertou ? '🎯 Resposta Correta!' : '❌ Resposta Incorreta'}
             </Text>
-            <Text className="text-gray-700 leading-relaxed">{questao.explicacao}</Text>
+            <Text className="text-gray-700 dark:text-zinc-300 leading-relaxed">{questao.explicacao}</Text>
           </View>
         )}
       </ScrollView>
 
       {/* Rodapé fixo */}
-      <View className="bg-white p-6 border-t border-gray-100 pb-10">
+      <View className="bg-white dark:bg-zinc-900 p-6 border-t border-gray-100 dark:border-zinc-800 pb-10">
         {!mostrandoFeedback ? (
           <TouchableOpacity
             disabled={opcaoSelecionada === null}
             onPress={confirmarResposta}
-            className={`p-4 rounded-2xl items-center shadow-sm ${opcaoSelecionada !== null ? 'bg-gray-900' : 'bg-gray-200'}`}
+            className={`p-4 rounded-2xl items-center shadow-sm ${opcaoSelecionada !== null ? (isDarkMode ? 'bg-zinc-100' : 'bg-gray-900') : (isDarkMode ? 'bg-zinc-800' : 'bg-gray-200')}`}
           >
-            <Text className={`font-bold text-lg ${opcaoSelecionada !== null ? 'text-white' : 'text-gray-400'}`}>
+            <Text className={`font-bold text-lg ${opcaoSelecionada !== null ? (isDarkMode ? 'text-zinc-900' : 'text-white') : (isDarkMode ? 'text-zinc-550' : 'text-gray-400')}`}>
               Confirmar Resposta
             </Text>
           </TouchableOpacity>

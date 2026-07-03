@@ -2,9 +2,11 @@ import { useRouter } from 'expo-router';
 import { BookOpen, ChevronLeft, Clock, Mic, Play, PlayCircle, Search, Video } from 'lucide-react-native';
 import React, { useState } from 'react';
 import { Linking, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { useTheme } from '../context/ThemeContext';
 
 export default function EstudoScreen() {
   const router = useRouter();
+  const { isDarkMode } = useTheme();
   const [currentView, setCurrentView] = useState<'main' | 'videos'>('main');
 
   const videoContent: Record<string, any[]> = {
@@ -88,40 +90,40 @@ export default function EstudoScreen() {
 
   if (currentView === 'videos') {
     return (
-      <View className="flex-1 bg-gray-50">
-        <View className="px-6 pt-16 pb-4 bg-white shadow-sm flex-row items-center gap-4 z-10">
-          <TouchableOpacity onPress={() => setCurrentView('main')} className="p-2 bg-gray-100 rounded-full">
-            <ChevronLeft size={24} color="#1f2937" />
+      <View className="flex-1 bg-gray-50 dark:bg-zinc-950">
+        <View className="px-6 pt-16 pb-4 bg-white dark:bg-zinc-900 shadow-sm border-b border-gray-100 dark:border-zinc-800 flex-row items-center gap-4 z-10">
+          <TouchableOpacity onPress={() => setCurrentView('main')} className="p-2 bg-gray-100 dark:bg-zinc-800 rounded-full">
+            <ChevronLeft size={24} color={isDarkMode ? '#e4e4e7' : '#1f2937'} />
           </TouchableOpacity>
           <View>
-            <Text className="text-xl font-bold text-gray-800">Videoaulas</Text>
-            <Text className="text-xs text-gray-500">Módulos complementares</Text>
+            <Text className="text-xl font-bold text-gray-800 dark:text-zinc-100">Videoaulas</Text>
+            <Text className="text-xs text-gray-500 dark:text-zinc-400">Módulos complementares</Text>
           </View>
         </View>
 
-        <ScrollView className="flex-1 px-6 pt-6" contentContainerStyle={{ paddingBottom: 40 }}>
+        <ScrollView className="flex-1 px-6 pt-6 dark:bg-zinc-950" contentContainerStyle={{ paddingBottom: 40 }}>
           {Object.entries(videoContent).map(([season, vids], idx) => (
             <View key={idx} className="mb-8">
-              <Text className="text-sm font-black uppercase tracking-widest text-gray-400 mb-4 px-1">{season}</Text>
+              <Text className="text-sm font-black uppercase tracking-widest text-gray-400 dark:text-zinc-550 mb-4 px-1">{season}</Text>
               <View className="space-y-3">
                 {vids.map((v) => (
                   <TouchableOpacity 
                     key={v.id} 
                     onPress={() => handleOpenLink(v.url)}
-                    className="flex-row items-center p-3 bg-white rounded-2xl border border-gray-100 shadow-sm mb-3"
+                    className="flex-row items-center p-3 bg-white dark:bg-zinc-900 rounded-2xl border border-gray-100 dark:border-zinc-800 shadow-sm mb-3"
                   >
-                    <View className="relative w-24 h-16 bg-gray-200 rounded-xl items-center justify-center overflow-hidden">
+                    <View className="relative w-24 h-16 bg-gray-200 dark:bg-zinc-800 rounded-xl items-center justify-center overflow-hidden">
                        <PlayCircle size={24} color="white" className="z-10" />
                        <View className="absolute inset-0 bg-black/20" />
                     </View>
                     <View className="flex-1 ml-3">
-                      <Text className="font-bold text-sm text-gray-800 mb-1 leading-tight">{v.title}</Text>
+                      <Text className="font-bold text-sm text-gray-800 dark:text-zinc-200 mb-1 leading-tight">{v.title}</Text>
                       <View className="flex-row items-center gap-1">
                         <Clock size={10} color="#9ca3af" />
-                        <Text className="text-[10px] font-bold text-gray-400">{v.dur}</Text>
+                        <Text className="text-[10px] font-bold text-gray-400 dark:text-zinc-500">{v.dur}</Text>
                       </View>
                     </View>
-                    <View className="p-2 bg-red-50 rounded-full">
+                    <View className="p-2 bg-red-50 dark:bg-red-950/20 rounded-full">
                       <Play size={12} color="#991b1b" fill="#991b1b" />
                     </View>
                   </TouchableOpacity>
@@ -135,25 +137,25 @@ export default function EstudoScreen() {
   }
 
   return (
-    <ScrollView className="flex-1 bg-white">
-      <View className="px-6 pt-16 pb-6 bg-white shadow-sm flex-row justify-between items-center z-10">
+    <ScrollView className="flex-1 bg-white dark:bg-zinc-950">
+      <View className="px-6 pt-16 pb-6 bg-white dark:bg-zinc-900 shadow-sm border-b border-gray-100 dark:border-zinc-800 flex-row justify-between items-center z-10">
         <View className="flex-row items-center gap-4">
-          <TouchableOpacity onPress={() => router.back()} className="p-2 bg-gray-100 rounded-full">
-            <ChevronLeft size={24} color="#1f2937" />
+          <TouchableOpacity onPress={() => router.back()} className="p-2 bg-gray-100 dark:bg-zinc-800 rounded-full">
+            <ChevronLeft size={24} color={isDarkMode ? '#e4e4e7' : '#1f2937'} />
           </TouchableOpacity>
           <View>
-            <Text className="text-xl font-bold text-gray-800">Estudo</Text>
-            <Text className="text-xs text-gray-500">Materiais complementares</Text>
+            <Text className="text-xl font-bold text-gray-800 dark:text-zinc-100">Estudo</Text>
+            <Text className="text-xs text-gray-500 dark:text-zinc-400">Materiais complementares</Text>
           </View>
         </View>
-        <TouchableOpacity className="p-2 bg-gray-50 rounded-full">
-          <Search size={20} color="#1f2937" />
+        <TouchableOpacity className="p-2 bg-gray-50 dark:bg-zinc-850 rounded-full">
+          <Search size={20} color={isDarkMode ? '#e4e4e7' : '#1f2937'} />
         </TouchableOpacity>
       </View>
 
       <View className="p-6">
         <View className="mb-8">
-          <Text className="font-bold text-lg mb-4 text-gray-800">Categorias</Text>
+          <Text className="font-bold text-lg mb-4 text-gray-800 dark:text-zinc-100">Categorias</Text>
           {[
             { id: 'video', title: 'Videoaulas', sub: 'Aulas gravadas', icon: <Video size={24} color="#991b1b" /> },
             { id: 'podcast', title: 'Podcasts', sub: 'Áudios de revisão', icon: <Mic size={24} color="#9ca3af" /> },
@@ -162,17 +164,17 @@ export default function EstudoScreen() {
             <TouchableOpacity 
               key={m.id}
               onPress={() => m.id === 'video' ? setCurrentView('videos') : null}
-              className={`flex-row items-center p-4 mb-3 rounded-3xl border border-gray-100 shadow-sm ${m.id === 'video' ? 'bg-white' : 'bg-gray-50 opacity-60'}`}
+              className={`flex-row items-center p-4 mb-3 rounded-3xl border border-gray-100 dark:border-zinc-800 shadow-sm ${m.id === 'video' ? 'bg-white dark:bg-zinc-900' : 'bg-gray-50 dark:bg-zinc-900/40 opacity-60'}`}
             >
-               <View className={`w-12 h-12 rounded-2xl items-center justify-center mr-4 ${m.id === 'video' ? 'bg-red-50' : 'bg-gray-200'}`}>
+               <View className={`w-12 h-12 rounded-2xl items-center justify-center mr-4 ${m.id === 'video' ? 'bg-red-50 dark:bg-red-950/20' : 'bg-gray-200 dark:bg-zinc-850'}`}>
                  {m.icon}
                </View>
                <View className="flex-1">
-                 <Text className="font-bold text-gray-800">{m.title}</Text>
-                 <Text className="text-[11px] text-gray-400">{m.sub}</Text>
+                 <Text className="font-bold text-gray-800 dark:text-zinc-200">{m.title}</Text>
+                 <Text className="text-[11px] text-gray-400 dark:text-zinc-500">{m.sub}</Text>
                </View>
                <View className="p-2 text-gray-300">
-                 <ChevronLeft size={18} color="#d1d5db" style={{ transform: [{ rotate: '180deg' }] }} />
+                 <ChevronLeft size={18} color={isDarkMode ? '#52525b' : '#d1d5db'} style={{ transform: [{ rotate: '180deg' }] }} />
                </View>
             </TouchableOpacity>
           ))}
