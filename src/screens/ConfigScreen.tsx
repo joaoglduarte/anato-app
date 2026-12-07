@@ -1,9 +1,9 @@
 import { useRouter } from 'expo-router';
 import { signOut } from 'firebase/auth';
 import { Bell, ChevronRight, HelpCircle, Moon, Shield, User, Volume2 } from 'lucide-react-native';
+import { useColorScheme } from 'nativewind';
 import React, { useState } from 'react';
 import { ScrollView, Switch, Text, TouchableOpacity, View } from 'react-native';
-import { useColorScheme } from 'nativewind';
 import { auth } from '../config/firebase';
 import { useTheme } from '../context/ThemeContext';
 
@@ -110,7 +110,7 @@ export default function ConfigScreen() {
         ))}
 
         <View className="items-center py-6 gap-4">
-           <Text className="text-[10px] font-bold uppercase tracking-widest text-gray-400 dark:text-zinc-500">AnatoApp v2.2.3</Text>
+           <Text className="text-[10px] font-bold uppercase tracking-widest text-gray-400 dark:text-zinc-500">AnatoApp v2.2.4</Text>
            <TouchableOpacity onPress={handleLogout} className="active:scale-95">
              <Text className="text-sm font-black text-red-600 dark:text-red-500">Sair da conta</Text>
            </TouchableOpacity>

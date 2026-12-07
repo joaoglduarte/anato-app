@@ -1,8 +1,17 @@
 import { useRouter } from 'expo-router';
 import { BookOpen, ChevronLeft, Clock, Mic, Play, PlayCircle, Search, Video } from 'lucide-react-native';
 import React, { useState } from 'react';
-import { Linking, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { Image, Linking, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
+
+// bloco para extrair o ID do vídeo do YouTube e gerar a URL da miniatura
+
+const getYouTubeThumbnail = (url: string): string | null => {
+  const match = url.match(
+    /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/
+  );
+  return match ? `https://img.youtube.com/vi/${match[1]}/mqdefault.jpg` : null;
+};
 
 export default function EstudoScreen() {
   const router = useRouter();
@@ -56,31 +65,31 @@ export default function EstudoScreen() {
       { id: 41, title: 'Drenagem Venosa dos MMSS', dur: '16:43', url: 'https://youtu.be/Lzi7nwdxkEo' },
     ],
     '3ª temporada - Membros inferiores': [
-      { id: 42, title: 'Osteologia do Quadril', dur: '--:--', url: 'https://youtu.be/INAKgzwSEvE' },
-      { id: 43, title: 'Osteologia do Fêmur e Patela', dur: '--:--', url: 'https://youtu.be/Kzi3Y7sSaKY' },
-      { id: 44, title: 'Osteologia da Tíbia e Fíbula', dur: '--:--', url: 'https://youtu.be/6pETz3vQR8k' },
-      { id: 45, title: 'Osteologia do Tarso, Metatarso e Falanges', dur: '--:--', url: 'https://youtu.be/fzwDJGyK9rk' },
-      { id: 46, title: 'Articulação Sacroilíaca', dur: '--:--', url: 'https://youtu.be/bs4wB6i8GCw' },
-      { id: 47, title: 'Articulação Sínfise Púbica', dur: '--:--', url: 'https://youtu.be/wV19F5ejrAQ' },
-      { id: 48, title: 'Articulação do Quadril', dur: '--:--', url: 'https://youtu.be/SBf5mm2ThpM' },
-      { id: 49, title: 'Articulação Patelo-Femoral', dur: '--:--', url: 'https://youtu.be/63xxmKfvlTg' },
-      { id: 50, title: 'Complexo Articular do Joelho - Tíbio-femoral', dur: '--:--', url: 'https://youtu.be/1Lik885qtRE' },
-      { id: 51, title: 'Articulação Tibiofibular Proximal', dur: '--:--', url: 'https://youtu.be/ay4K1fp6z0w' },
-      { id: 52, title: 'Articulação Tibiofibular Média', dur: '--:--', url: 'https://youtu.be/wwbog8GtBY0' },
-      { id: 53, title: 'Articulação Tibiofibular Distal', dur: '--:--', url: 'https://youtu.be/5J_x8UDzhqo' },
-      { id: 54, title: 'Articulação do Tornozelo (Talocrural)', dur: '--:--', url: 'https://youtu.be/vGwymBumL3s' },
-      { id: 55, title: 'Articulação Subtalar', dur: '--:--', url: 'https://youtu.be/F8OIeWaPvXk' },
-      { id: 56, title: 'Articulações do Pé (Geral)', dur: '--:--', url: 'https://youtu.be/nhrRXatjpTE' },
-      { id: 57, title: 'Músculos do Quadril', dur: '--:--', url: 'https://youtu.be/UQgO3Z1WBhg' },
-      { id: 58, title: 'Músculos da Coxa - Região Ântero-lateral', dur: '--:--', url: 'https://youtu.be/iayzYbbRshA' },
-      { id: 59, title: 'Músculos da Coxa - Região Posterior', dur: '--:--', url: 'https://youtu.be/uitq0nikfJ8' },
-      { id: 60, title: 'Músculos da Coxa - Região Medial', dur: '--:--', url: 'https://youtu.be/Rgo31ryZOJo' },
-      { id: 61, title: 'Músculos da Perna - Região Ântero-lateral', dur: '--:--', url: 'https://youtu.be/0Aq9P2vpYSo' },
-      { id: 62, title: 'Músculos da Perna - Região Posterior', dur: '--:--', url: 'https://youtu.be/wx2huik519M' },
-      { id: 63, title: 'Músculos do Pé', dur: '--:--', url: 'https://youtu.be/2354XE9RyHM' },
-      { id: 64, title: 'Inervação Motora dos MMII', dur: '--:--', url: 'https://youtu.be/M95hgpVIjFM' },
-      { id: 65, title: 'Irrigação Arterial dos MMII', dur: '--:--', url: 'https://youtu.be/M95hgpVIjFM' },
-      { id: 66, title: 'Drenagem Venosa dos MMII', dur: '--:--', url: 'https://youtu.be/cUdcJyvxTa0' },
+      { id: 42, title: 'Osteologia do Quadril', dur: '18:09', url: 'https://youtu.be/INAKgzwSEvE' },
+      { id: 43, title: 'Osteologia do Fêmur e Patela', dur: '20:34', url: 'https://youtu.be/Kzi3Y7sSaKY' },
+      { id: 44, title: 'Osteologia da Tíbia e Fíbula', dur: '18:43', url: 'https://youtu.be/6pETz3vQR8k' },
+      { id: 45, title: 'Osteologia do Tarso, Metatarso e Falanges', dur: '22:33', url: 'https://youtu.be/fzwDJGyK9rk' },
+      { id: 46, title: 'Articulação Sacroilíaca', dur: '16:25', url: 'https://youtu.be/bs4wB6i8GCw' },
+      { id: 47, title: 'Articulação Sínfise Púbica', dur: '13:14', url: 'https://youtu.be/wV19F5ejrAQ' },
+      { id: 48, title: 'Articulação do Quadril', dur: '19:16', url: 'https://youtu.be/SBf5mm2ThpM' },
+      { id: 49, title: 'Articulação Patelo-Femoral', dur: '12:51', url: 'https://youtu.be/63xxmKfvlTg' },
+      { id: 50, title: 'Complexo Articular do Joelho - Tíbio-femoral', dur: '38:37', url: 'https://youtu.be/1Lik885qtRE' },
+      { id: 51, title: 'Articulação Tibiofibular Proximal', dur: '11:51', url: 'https://youtu.be/ay4K1fp6z0w' },
+      { id: 52, title: 'Articulação Tibiofibular Média', dur: '10:49', url: 'https://youtu.be/wwbog8GtBY0' },
+      { id: 53, title: 'Articulação Tibiofibular Distal', dur: '12:00', url: 'https://youtu.be/5J_x8UDzhqo' },
+      { id: 54, title: 'Articulação do Tornozelo (Talocrural)', dur: '19:35', url: 'https://youtu.be/vGwymBumL3s' },
+      { id: 55, title: 'Articulação Subtalar', dur: '17:54', url: 'https://youtu.be/F8OIeWaPvXk' },
+      { id: 56, title: 'Articulações do Pé (Geral)', dur: '17:39', url: 'https://youtu.be/nhrRXatjpTE' },
+      { id: 57, title: 'Músculos do Quadril', dur: '32:04', url: 'https://youtu.be/UQgO3Z1WBhg' },
+      { id: 58, title: 'Músculos da Coxa - Região Ântero-lateral', dur: '17:22', url: 'https://youtu.be/iayzYbbRshA' },
+      { id: 59, title: 'Músculos da Coxa - Região Posterior', dur: '12:17', url: 'https://youtu.be/uitq0nikfJ8' },
+      { id: 60, title: 'Músculos da Coxa - Região Medial', dur: '17:14', url: 'https://youtu.be/Rgo31ryZOJo' },
+      { id: 61, title: 'Músculos da Perna - Região Ântero-lateral', dur: '16:42', url: 'https://youtu.be/0Aq9P2vpYSo' },
+      { id: 62, title: 'Músculos da Perna - Região Posterior', dur: '31:51', url: 'https://youtu.be/wx2huik519M' },
+      { id: 63, title: 'Músculos do Pé', dur: '30:09', url: 'https://youtu.be/2354XE9RyHM' },
+      { id: 64, title: 'Inervação Motora dos MMII', dur: '34:10', url: 'https://youtu.be/M95hgpVIjFM' },
+      { id: 65, title: 'Irrigação Arterial dos MMII', dur: '34:09', url: 'https://youtu.be/M95hgpVIjFM' },
+      { id: 66, title: 'Drenagem Venosa dos MMII', dur: '20:06', url: 'https://youtu.be/cUdcJyvxTa0' },
     ]
   };
 
@@ -106,28 +115,39 @@ export default function EstudoScreen() {
             <View key={idx} className="mb-8">
               <Text className="text-sm font-black uppercase tracking-widest text-gray-400 dark:text-zinc-550 mb-4 px-1">{season}</Text>
               <View className="space-y-3">
-                {vids.map((v) => (
-                  <TouchableOpacity 
-                    key={v.id} 
-                    onPress={() => handleOpenLink(v.url)}
-                    className="flex-row items-center p-3 bg-white dark:bg-zinc-900 rounded-2xl border border-gray-100 dark:border-zinc-800 shadow-sm mb-3"
-                  >
-                    <View className="relative w-24 h-16 bg-gray-200 dark:bg-zinc-800 rounded-xl items-center justify-center overflow-hidden">
-                       <PlayCircle size={24} color="white" className="z-10" />
-                       <View className="absolute inset-0 bg-black/20" />
-                    </View>
-                    <View className="flex-1 ml-3">
-                      <Text className="font-bold text-sm text-gray-800 dark:text-zinc-200 mb-1 leading-tight">{v.title}</Text>
-                      <View className="flex-row items-center gap-1">
-                        <Clock size={10} color="#9ca3af" />
-                        <Text className="text-[10px] font-bold text-gray-400 dark:text-zinc-500">{v.dur}</Text>
+                {vids.map((v) => {
+                  const thumbnailUrl = getYouTubeThumbnail(v.url);
+
+                  return (
+                    <TouchableOpacity 
+                      key={v.id} 
+                      onPress={() => handleOpenLink(v.url)}
+                      className="flex-row items-center p-3 bg-white dark:bg-zinc-900 rounded-2xl border border-gray-100 dark:border-zinc-800 shadow-sm mb-3"
+                    >
+                      <View className="relative w-24 h-14 bg-gray-200 dark:bg-zinc-800 rounded-xl items-center justify-center overflow-hidden">
+                        {thumbnailUrl && (
+                          <Image
+                            source={{ uri: thumbnailUrl }}
+                            className="absolute inset-0 w-full h-full"
+                            resizeMode="cover"
+                          />
+                        )}
+                        <View className="absolute inset-0 bg-black/25" />
+                        <PlayCircle size={24} color="white" className="z-10" />
                       </View>
-                    </View>
-                    <View className="p-2 bg-red-50 dark:bg-red-950/20 rounded-full">
-                      <Play size={12} color="#991b1b" fill="#991b1b" />
-                    </View>
-                  </TouchableOpacity>
-                ))}
+                      <View className="flex-1 ml-3">
+                        <Text className="font-bold text-sm text-gray-800 dark:text-zinc-200 mb-1 leading-tight">{v.title}</Text>
+                        <View className="flex-row items-center gap-1">
+                          <Clock size={10} color="#9ca3af" />
+                          <Text className="text-[10px] font-bold text-gray-400 dark:text-zinc-500">{v.dur}</Text>
+                        </View>
+                      </View>
+                      <View className="p-2 bg-red-50 dark:bg-red-950/20 rounded-full">
+                        <Play size={12} color="#991b1b" fill="#991b1b" />
+                      </View>
+                    </TouchableOpacity>
+                  );
+                })}
               </View>
             </View>
           ))}
