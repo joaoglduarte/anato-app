@@ -46,6 +46,10 @@ export default function LoginScreen() {
           nivel: 1,
           xp: 0,
           sistemas_concluidos: [],
+          regioes_concluidas: [],
+          progresso_sistemas: {},
+          estatisticas_trilhas: {},
+          caderno_erros: {},
           criado_em: serverTimestamp()
         });
         console.log("4. Perfil salvo com sucesso!");

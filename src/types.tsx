@@ -40,3 +40,22 @@ export interface Question {
   dificuldade: number;
   xp_recompensa: number;
 }
+
+export interface TrilhaStats {
+  acertos: number;
+  erros: number;
+}
+
+export interface CadernoErroItem {
+  regiao: string;
+  sistema: string;
+  erros: number;
+  acertos_revisao: number;
+  erros_revisao: number;
+  resolvida: boolean;
+  ultimo_erro_em: string;
+  resolvida_em?: string;
+}
+
+export type EstatisticasTrilhasMap = Record<string, TrilhaStats>;
+export type CadernoErrosMap = Record<string, CadernoErroItem>;
