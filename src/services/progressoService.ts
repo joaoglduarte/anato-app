@@ -236,3 +236,134 @@ export function calcularAtualizacaoQuiz(params: {
     metaTotalDoModulo,
   };
 }
+
+export interface DesempenhoModulo {
+  chave: string; // Ex: "superior_osteologia"
+  regiaoId: string;
+  regiaoNome: string;
+  sistemaId: string;
+  sistemaNome: string;
+  acertos: number;
+  erros: number;
+  total: number;
+  aproveitamento: number; // 0 a 100
+}
+
+export interface DesempenhoRegiao {
+  regiaoId: string;
+  regiaoNome: string;
+  acertos: number;
+  erros: number;
+  total: number;
+  aproveitamento: number;
+  modulos: DesempenhoModulo[];
+}
+
+export interface ResumoDesempenhoGeral {
+  totalRespondidas: number;
+  totalAcertos: number;
+  totalErros: number;
+  aproveitamentoGeral: number;
+  pontoForte: DesempenhoModulo | null;
+  pontoAtencao: DesempenhoModulo | null;
+  regioes: DesempenhoRegiao[];
+}
+
+export function calcularResumoDesempenho(
+  estatisticas?: EstatisticasTrilhasMap | null
+): ResumoDesempenhoGeral {
+  const mapa = estatisticas ?? {};
+  const todosModulos: DesempenhoModulo[] = [];
+
+  const regioes: DesempenhoRegiao[] = trilhaRegioes.map((regiao) => {
+    let acertosRegiao = 0;
+    let errosRegiao = 0;
+
+    const modulos: DesempenhoModulo[] = subSistemas.map((sistema) => {
+      const chave = `${regiao.id}_${sistema.id}`;
+      const stats = mapa[chave];
+      const acertos = stats?.acertos ?? 0;
+      const erros = stats?.erros ?? 0;
+      const total = acertos + erros;
+      const aproveitamento = total > 0 ? Math.round((acertos / total) * 100) : 0;
+
+      acertosRegiao += acertos;
+      errosRegiao += erros;
+
+      const modulo: DesempenhoModulo = {
+        chave,
+        regiaoId: regiao.id,
+        regiaoNome: regiao.nome,
+        sistemaId: sistema.id,
+        sistemaNome: sistema.nome,
+        acertos,
+        erros,
+        total,
+        aproveitamento,
+      };
+
+      todosModulos.push(modulo);
+      return modulo;
+    });
+
+    const totalRegiao = acertosRegiao + errosRegiao;
+    const aproveitamentoRegiao =
+      totalRegiao > 0 ? Math.round((acertosRegiao / totalRegiao) * 100) : 0;
+
+    return {
+      regiaoId: regiao.id,
+      regiaoNome: regiao.nome,
+      acertos: acertosRegiao,
+      erros: errosRegiao,
+      total: totalRegiao,
+      aproveitamento: aproveitamentoRegiao,
+      modulos,
+    };
+  });
+
+  const totalAcertos = regioes.reduce((acc, r) => acc + r.acertos, 0);
+  const totalErros = regioes.reduce((acc, r) => acc + r.erros, 0);
+  const totalRespondidas = totalAcertos + totalErros;
+  const aproveitamentoGeral =
+    totalRespondidas > 0 ? Math.round((totalAcertos / totalRespondidas) * 100) : 0;
+
+  // Considera apenas módulos que o aluno já praticou pelo menos 1 vez
+  const praticados = todosModulos.filter((m) => m.total > 0);
+
+  let pontoForte: DesempenhoModulo | null = null;
+  let pontoAtencao: DesempenhoModulo | null = null;
+
+  if (praticados.length > 0) {
+    // Maior aproveitamento (desempate: mais questões feitas)
+    pontoForte = [...praticados].sort(
+      (a, b) => b.aproveitamento - a.aproveitamento || b.total - a.total
+    )[0];
+
+    // Menor aproveitamento entre os que têm pelo menos 1 erro (desempate: mais erros)
+    const comErros = praticados.filter((m) => m.erros > 0);
+    if (comErros.length > 0) {
+      pontoAtencao = [...comErros].sort(
+        (a, b) => a.aproveitamento - b.aproveitamento || b.erros - a.erros
+      )[0];
+    }
+
+    // Se o aluno só praticou 1 módulo, evita repetir o mesmo card nos dois destaques
+    if (pontoForte && pontoAtencao && pontoForte.chave === pontoAtencao.chave) {
+      if (pontoForte.aproveitamento >= 70) {
+        pontoAtencao = null;
+      } else {
+        pontoForte = null;
+      }
+    }
+  }
+
+  return {
+    totalRespondidas,
+    totalAcertos,
+    totalErros,
+    aproveitamentoGeral,
+    pontoForte,
+    pontoAtencao,
+    regioes,
+  };
+}

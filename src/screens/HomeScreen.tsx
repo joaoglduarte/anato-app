@@ -1,13 +1,14 @@
 import { useRouter } from 'expo-router';
 import { onAuthStateChanged } from 'firebase/auth';
 import { doc, onSnapshot } from 'firebase/firestore';
-import { Activity, BookOpen, ChevronRight, ClipboardCheck, GraduationCap, Map as MapIcon, Trophy } from 'lucide-react-native';
-import React, { useEffect, useState } from 'react';
+import { Activity, BarChart3, BookOpen, ChevronRight, ClipboardCheck, GraduationCap, Map as MapIcon, Trophy } from 'lucide-react-native';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Image, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { avatarPadrao, trilhaRegioes } from '../config/SistemasConfig';
 
 // Importações do Firebase consolidadas e Nova Trilha
 import { auth, db } from '../config/firebase';
+import { calcularResumoCaderno, calcularResumoDesempenho } from '../services/progressoService';
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -46,6 +47,17 @@ export default function HomeScreen() {
       router.replace('/');
     }
   }, [usuarioAutenticado, verificandoAuth]);
+
+    // Resumos em tempo real (reaproveita o mesmo userData — zero leituras extras no Firebase!)
+  const resumoDesempenho = useMemo(
+    () => calcularResumoDesempenho(userData?.estatisticas_trilhas),
+    [userData?.estatisticas_trilhas]
+  );
+
+  const resumoCaderno = useMemo(
+    () => calcularResumoCaderno(userData?.caderno_erros),
+    [userData?.caderno_erros]
+  );
 
   // Tela de Carregamento Inicial
   if (verificandoAuth || !usuarioAutenticado) {
@@ -147,7 +159,7 @@ export default function HomeScreen() {
       {/* Container Principal abaixo do Cabeçalho */}
       <View className="p-6">
         {/* Cartão de Progresso Geral */}
-        <View className="bg-white dark:bg-zinc-900 rounded-3xl p-5 shadow-sm border border-gray-100 dark:border-zinc-800 mb-8">
+        <View className="bg-white dark:bg-zinc-900 rounded-3xl p-5 shadow-sm border border-gray-100 dark:border-zinc-800 mb-4">
           <View className="flex-row justify-between items-end mb-3">
             <View>
               <Text className="text-gray-500 dark:text-zinc-400 font-medium text-sm">Progresso Geral</Text>
@@ -163,6 +175,66 @@ export default function HomeScreen() {
             />
           </View>
         </View>
+
+                {/* Cartão Resumo: Meu Desempenho */}
+        <TouchableOpacity
+          activeOpacity={0.8}
+          onPress={() => router.push('/desempenho' as any)}
+          className="bg-white dark:bg-zinc-900 rounded-3xl p-5 shadow-sm border border-gray-100 dark:border-zinc-800 mb-8"
+        >
+          <View className="flex-row items-center justify-between mb-4">
+            <View className="flex-row items-center gap-2.5">
+              <View className="p-2 rounded-xl bg-red-50 dark:bg-red-950/30">
+                <BarChart3 size={18} color="#991b1b" />
+              </View>
+              <View>
+                <Text className="font-bold text-sm text-gray-800 dark:text-zinc-100">
+                  Meu Desempenho
+                </Text>
+                <Text className="text-xs text-gray-400 dark:text-zinc-500">
+                  Ver erros e acertos por trilha
+                </Text>
+              </View>
+            </View>
+            <ChevronRight size={18} color="#9ca3af" />
+          </View>
+
+          <View className="flex-row gap-3">
+            <View className="flex-1 bg-gray-50 dark:bg-zinc-800/70 rounded-2xl p-3">
+              <Text className="text-[10px] font-bold uppercase text-gray-400 dark:text-zinc-400">
+                Aproveitamento
+              </Text>
+              <Text className="text-lg font-black text-gray-800 dark:text-zinc-100 mt-0.5">
+                {resumoDesempenho.totalRespondidas > 0
+                  ? `${resumoDesempenho.aproveitamentoGeral}%`
+                  : '--'}
+              </Text>
+              <Text className="text-[11px] text-gray-500 dark:text-zinc-400">
+                {resumoDesempenho.totalAcertos}✓ • {resumoDesempenho.totalErros}✕
+              </Text>
+            </View>
+
+            <View className="flex-1 bg-gray-50 dark:bg-zinc-800/70 rounded-2xl p-3">
+              <Text className="text-[10px] font-bold uppercase text-gray-400 dark:text-zinc-400">
+                Caderno de Erros
+              </Text>
+              <Text
+                className={`text-lg font-black mt-0.5 ${
+                  resumoCaderno.pendentes > 0
+                    ? 'text-red-700 dark:text-red-400'
+                    : 'text-green-600 dark:text-green-400'
+                }`}
+              >
+                {resumoCaderno.pendentes > 0
+                  ? `${resumoCaderno.pendentes} pend.`
+                  : 'Em dia'}
+              </Text>
+              <Text className="text-[11px] text-gray-500 dark:text-zinc-400">
+                {resumoCaderno.resolvidas} dominadas
+              </Text>
+            </View>
+          </View>
+        </TouchableOpacity>
 
         {/* Opções de Menu */}
         <View className="mb-6">
